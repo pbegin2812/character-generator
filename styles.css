@@ -11,7 +11,7 @@
 	--life-color: #e74c3c;
 }
 
-* {
+*:not(dialog) {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
@@ -102,6 +102,11 @@ h1 {
 
 /* ── Dialog ── */
 dialog {
+	background: none;
+	border: none;
+}
+
+.dialog {
 	all: unset;
 	display: flex;
 	background: var(--surface);
@@ -110,10 +115,10 @@ dialog {
 	width: min(920px, 96vw);
 	max-height: 92vh;
 	overflow: hidden;
-	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
 	transform: scale(0.93) translateY(16px);
 	transition: transform 0.3s;
 }
+
 .overlay.open dialog {
 	transform: scale(1) translateY(0);
 }
@@ -316,7 +321,6 @@ input[type="text"]::placeholder {
 
 input[type="range"] {
 	flex: 1;
-	-webkit-appearance: none;
 	height: 5px;
 	border-radius: 3px;
 	outline: none;

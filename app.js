@@ -280,4 +280,56 @@ const CLASS_LABELS = {
 	child: "Child",
 };
 
-const $
+const $creerbouton = document.querySelector("#btnCreate");
+const $dialog = document.querySelector("dialog");
+const $form = document.querySelector("#charForm");
+const $inputName = document.querySelector("#inputName");
+const $name = document.querySelector("#previewName");
+const $art = document.querySelector("#previewArt");
+const $character = document.querySelectorAll(".class-option");
+const $annul = document.querySelector("#btnCancel");
+const $force = document.querySelector("#inputStr");
+const $forceValue = document.querySelector("#strVal");
+const $previexClass = document.querySelector("#previewClass");
+const $previewForce = document.querySelector("#previewStr");
+
+let persoActuel = "warrior";
+let nomActuel = "Hero";
+let forceActuel = 50;
+let vieActuel = 100;
+
+$creerbouton.addEventListener("click", () => {
+	$dialog.showModal();
+	$art.innerHTML = SVG_CHARS.warrior;
+});
+
+$inputName.addEventListener("input", () => {
+	$name.textContent = $nameInput.value;
+	currentName = $nameInput.value;
+});
+
+$form.addEventListener("submit", (e) => {
+	e.preventDefault();
+	$dialog.close();
+	createChar();
+	$creerbouton.remove();
+});
+
+for (let i = 0; i < $character.length; i++) {
+	$character[i].addEventListener("change", (e) => {
+		persoActuel = e.currentTarget.value;
+		$previexClass.textContent = persoActuel.toUpperCase();
+		$art.innerHTML = SVG_CHARS[persoActuel];
+	});
+}
+
+$force.addEventListener("input", () => {
+	forceActuel = $force.value;
+	$forceValue.textContent = forceActuel;
+	$previewForce.textContent = forceActuel;
+});
+
+$annul.addEventListener("click", () => {
+	$art.innerHTML = SVG_CHARS.warrior;
+	$form.reset();
+});
